@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Api Sumaya 🎂</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    overflow-x:hidden;
+    font-family:'Segoe UI', sans-serif;
+    background:linear-gradient(135deg,#ffd6e7,#ff9eb5);
+    text-align:center;
+    color:white;
+}
+
+/* Main Container */
+
+.container{
+    padding:30px 20px;
+}
+
+/* Heading */
+
+h1{
+    font-size:55px;
+    margin-top:20px;
+    text-shadow:2px 2px 15px rgba(0,0,0,0.3);
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        transform:scale(1);
+    }
+
+    to{
+        transform:scale(1.05);
+    }
+}
+
+/* Balloons + Cake */
+
+.top-animation{
+    font-size:80px;
+    margin-top:20px;
+    animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+/* Buttons */
+
+.buttons{
+    margin-top:40px;
+}
+
+button{
+    margin:10px;
+    padding:15px 24px;
+    border:none;
+    border-radius:15px;
+    background:white;
+    color:#ff4f81;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ff4f81;
+    color:white;
+}
+
+/* Gift Box */
+
+.gift-box{
+    width:170px;
+    margin:40px auto;
+    cursor:pointer;
+    transition:0.5s;
+    display:none;
+}
+
+.gift-lid{
+    height:40px;
+    background:#ff7fb0;
+    border-radius:20px 20px 0 0;
+    margin-bottom:3px;
+}
+
+.gift-body{
+    height:130px;
+    background:#ff4f81;
+    border-radius:0 0 20px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:80px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* Poetry Box */
+
+.poetry-box{
+    margin-top:25px;
+    width:80%;
+    max-width:750px;
+    margin-left:auto;
+    margin-right:auto;
+    padding:25px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(10px);
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+    font-size:24px;
+    line-height:1.8;
+    display:none;
+}
+
+/* Pop Animation */
+
+.open{
+    animation:pop 0.7s ease;
+}
+
+@keyframes pop{
+
+    0%{
+        transform:scale(0.5);
+        opacity:0;
+    }
+
+    100%{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+/* Falling Roses */
+
+@keyframes fall{
+
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(100vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+
+<audio autoplay loop>
+    <source src="sawan Aaya Hai (slowed reverb)(M4A_128K).m4a" type="audio/mp4">
+</audio>
+
+<div class="container">
+
+    <h1>🎉 Happy Birthday Api Sumaya 🎉</h1>
+
+    <div class="top-animation">
+        🎈🎈🎂🎂🎈🎈
+    </div>
+
+    <!-- Buttons -->
+
+    <div class="buttons">
+
+        <button onclick="showPoetry(1)">1</button>
+        <button onclick="showPoetry(2)">2</button>
+        <button onclick="showPoetry(3)">3</button>
+        <button onclick="showPoetry(4)">4</button>
+        <button onclick="showPoetry(5)">5</button>
+        <button onclick="showPoetry(6)">6</button>
+        <button onclick="showPoetry(7)">7</button>
+        <button onclick="showPoetry(8)">8</button>
+        <button onclick="showPoetry(9)">9</button>
+
+    </div>
+
+    <!-- Gift Box -->
+
+    <div class="gift-box" id="giftBox" onclick="openGift()">
+
+        <div class="gift-lid"></div>
+
+        <div class="gift-body">🎁</div>
+
+    </div>
+
+    <!-- Poetry Box -->
+
+    <div class="poetry-box" id="poetryBox"></div>
+
+</div>
+
+<script>
+
+/* Poetry Collection */
+
+const poetry = {
+
+1:`"You are not only my sister,
+you are the peace my heart always finds." 💖`,
+
+2:`"A beautiful soul like yours
+deserves endless happiness and love." ✨`,
+
+3:`"You are my strongest support,
+my favorite person,
+and my forever friend." 🌸`,
+
+4:`"Some bonds are made by blood,
+others by heart —
+you are both for me." 🎂`,
+
+5:`"Your smile brightens every dark day
+like sunshine after rain." ☀️`,
+
+6:`"Life becomes easier and prettier
+with a sister like you beside me." 💕`,
+
+7:`"You are the kind of person
+people thank Allah for having." 🤍`,
+
+8:`"No matter where life takes us,
+you will always stay close to my heart." 🌷`,
+
+9:`"Happy Birthday Api Sumaya ❤️
+May your life always shine with joy,
+success, peace, and beautiful memories." 🎈`
+};
+
+let currentPoetry = "";
+
+/* Show Gift */
+
+function showPoetry(num){
+
+    currentPoetry = poetry[num];
+
+    document.getElementById("giftBox").style.display = "block";
+
+    document.getElementById("poetryBox").style.display = "none";
+}
+
+/* Open Gift */
+
+function openGift(){
+
+    document.getElementById("giftBox").style.display = "none";
+
+    const box = document.getElementById("poetryBox");
+
+    box.innerHTML = currentPoetry;
+
+    box.style.display = "block";
+
+    box.classList.add("open");
+}
+
+/* Falling Rose Petals */
+
+function createRose(){
+
+    const rose = document.createElement("div");
+
+    rose.innerHTML = "🌹";
+
+    rose.style.position = "fixed";
+
+    rose.style.left = Math.random() * 100 + "vw";
+
+    rose.style.top = "-20px";
+
+    rose.style.fontSize = (Math.random() * 20 + 20) + "px";
+
+    rose.style.animation = "fall 6s linear forwards";
+
+    document.body.appendChild(rose);
+
+    setTimeout(()=>{
+        rose.remove();
+    },6000);
+}
+
+setInterval(createRose,300);
+
+</script>
+
+</body>
+  </html>
